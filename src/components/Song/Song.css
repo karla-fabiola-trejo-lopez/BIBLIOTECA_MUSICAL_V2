@@ -1,0 +1,102 @@
+/* components/Songs/Songs.css */
+.music-songs {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.music-songs__title {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.music-songs__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.music-songs__item:last-child {
+    border-bottom: none;
+}
+
+
+
+
+.music-songs__add-button:hover {
+    transform: scale(1.2);
+}
+
+/* Incremento de área táctil en móviles para las canciones */
+.music-songs__item,
+.music-library__item,
+.music-search__result-item {
+    padding: 16px 0;
+    /* Más alto en móvil para interacción táctil */
+}
+
+.music-songs__add-button,
+.music-search__add-button {
+    padding: 8px 12px;
+    /* Mayor área de click para el símbolo '+' */
+}
+
+@media (min-width: 768px) {
+
+    /* En escritorio podemos reducirlo un poco ya que se usa el mouse */
+    .music-songs__item,
+    .music-library__item,
+    .music-search__result-item {
+        padding: 12px 0;
+    }
+}
+
+.music-songs__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f2f2f7;
+}
+
+/* Contenedor de Textos (Alineados en columna) */
+.music-songs__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.music-songs__name {
+    font-size: 15px;
+    font-weight: 600;
+    /* Un poco más grueso para el título */
+    color: #1d1d1f;
+}
+
+.music-songs__artist {
+    font-size: 13px;
+    color: #86868b;
+    /* Gris tenue tipo Apple para artista y álbum */
+}
+
+/* Contenedor de acciones a la derecha */
+.music-songs__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.music-songs__duration {
+    font-size: 13px;
+    color: #86868b;
+}
+
+.music-songs__add-button {
+    background: none;
+    border: none;
+    color: #fa243c;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 4px;
+}

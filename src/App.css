@@ -1,94 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-
-:root {
-  --apple-red: #fa233c;
-  --apple-gray: #8e8e93;
-  --apple-bg: #ffffff;
-  --apple-card: #f5f5f7;
-  --border-radius: 14px;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--apple-bg);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-.App {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
-
-.header {
-  margin-bottom: 30px;
-  border-bottom: 1px solid #e5e5e5;
-  padding-bottom: 10px;
-}
-
-.header h1 {
-  font-size: 34px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  color: #000;
-  margin: 0;
-}
-
-.song-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.song-card {
-  display: flex;
-  align-items: center;
-  padding: 12px 8px;
-  border-bottom: 0.5px solid #e5e5e5;
-  transition: background-color 0.2s ease;
-  cursor: pointer;
-}
-
-.song-card:hover {
-  background-color: #f2f2f7;
-  border-radius: 8px;
-}
-
-.song-card::before {
-  content: "♪";
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 50px;
-  height: 50px;
-  background: linear-gradient(135deg, #ff5e62, #ff9966);
-  color: white;
-  font-size: 20px;
-  border-radius: 6px;
-  margin-right: 15px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.song-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.song-info h3 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
+/* App.css */
+.music-app {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f5f5f7;
+  min-height: 100vh;
   color: #1d1d1f;
 }
 
-.song-info p {
-  margin: 2px 0 0 0;
-  font-size: 14px;
-  color: var(--apple-gray);
+/* 📱 Vista móvil por defecto: Una sola columna con reordenamiento */
+.music-app__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
 }
 
-.artist-name {
-  color: var(--apple-red);
+/* Por defecto, los elementos tienen order: 0. 
+   Al usar números negativos o menores, se posicionan antes. */
+.music-app__content>.music-search {
+  order: 1;
+  /* El buscador sube al primer lugar visualmente */
+}
+
+.music-app__content>.music-library {
+  order: 2;
+  /* Favoritos queda en segundo lugar */
+}
+
+.music-app__content>.music-songs {
+  order: 3;
+  /* La lista de canciones queda al final */
+}
+
+/* 💻 Vista Escritorio (A partir de tablets grandes o laptops) */
+@media (min-width: 768px) {
+  .music-app__content {
+    display: grid;
+    /* Regresa a la estructura original de tu boceto */
+    grid-template-columns: 1fr 1.5fr 1.2fr;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Restauramos el orden natural en escritorio para que Grid 
+     acomode los componentes de izquierda a derecha según el HTML */
+  .music-app__content>.music-search,
+  .music-app__content>.music-library,
+  .music-app__content>.music-songs {
+    order: unset;
+  }
 }
