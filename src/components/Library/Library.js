@@ -12,11 +12,13 @@ export const Librarys = ({ favoritas = [] }) => {
         </p>
       ) : (
         <ul className="music-library__list">
-          {favoritas.map((cancion) => (
-            <li key={cancion.id} className="music-library__item">
+          {favoritas.map((cancion, index) => (
+            <li key={index} className="music-library__item">
               <div className="music-library__meta">
-                <span className="music-library__name">{cancion.titulo}</span>
-                <span className="music-library__artist">{cancion.artista}</span>
+                <span className="music-library__name">{cancion.strAlbum}</span>
+                <span className="music-library__artist">
+                  {cancion.strArtist}
+                </span>
               </div>
             </li>
           ))}

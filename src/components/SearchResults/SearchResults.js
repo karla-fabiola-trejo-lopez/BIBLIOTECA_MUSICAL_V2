@@ -13,12 +13,19 @@ const SearchResults = ({
   // const [favoritas, setFavoritas] = useState([]);
 
   const filtrarCanciones = () => {
-    // console.log("Canción " + buscar);
-    const nuevaLista = canciones.filter(
-      (cancion) =>
-        cancion.titulo.toUpperCase().match(buscar.toUpperCase()) ||
-        cancion.artista.toUpperCase().match(buscar.toUpperCase()),
-    );
+    const terminoBusqueda = (buscar || "").toUpperCase();
+
+    const nuevaLista = canciones.filter((cancion) => {
+      const label = (cancion.strAlbum || "").toUpperCase();
+      const artist = (cancion.strArtist || "").toUpperCase();
+
+      return (
+        label.includes(terminoBusqueda) || artist.includes(terminoBusqueda)
+      );
+    });
+    console.log(buscar);
+    console.log(nuevaLista);
+
     setFiltroCanciones(nuevaLista);
   };
 
@@ -30,7 +37,7 @@ const SearchResults = ({
     }
   };
   useEffect(() => {
-    if (buscar != "") {
+    if (buscar !== "") {
       filtrarCanciones();
       setEstatusFiltro(true);
     } else {
@@ -43,7 +50,7 @@ const SearchResults = ({
         <input
           type="text"
           className="music-search__input"
-          placeholder="Buscar..."
+          placeholder="Buscar favoritos..."
           value={buscar}
           onChange={(e) => setBuscar(e.target.value)}
         />
@@ -51,15 +58,15 @@ const SearchResults = ({
       </div>
 
       <div className="music-search__results">
-        {estatusFiltro == true &&
-          filtroCanciones.map((cancion) => (
-            <div className="music-search__result-item" key={cancion.id}>
+        {estatusFiltro === true &&
+          filtroCanciones.map((cancion, index) => (
+            <div className="music-search__result-item" key={index}>
               <div className="music-search__result-meta">
                 <span className="music-search__result-name">
-                  {cancion.titulo}
+                  {cancion.strAlbum}
                 </span>
                 <span className="music-search__result-artist">
-                  {cancion.artista}
+                  {cancion.strArtist}
                 </span>
               </div>
               <div className="music-search__result-actions">

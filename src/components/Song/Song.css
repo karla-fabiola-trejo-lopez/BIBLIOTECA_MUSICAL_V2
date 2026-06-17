@@ -100,3 +100,38 @@
     cursor: pointer;
     padding: 0 4px;
 }
+
+/* Estilo base del botón */
+.btn-detalles {
+    display: inline-block;
+    padding: 8px 20px;
+    background-color: #1e293b;
+    /* Un tono oscuro moderno y elegante */
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 24px;
+    /* Bordes completamente redondeados */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s ease-in-out;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Efecto Hover */
+.btn-detalles:hover {
+    background-color: #334155;
+    /* Se aclara ligeramente */
+    color: #ffffff;
+    transform: translateY(-2px);
+    /* Pequeño salto hacia arriba */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /* Sombra más pronunciada */
+}
+
+/* Efecto al hacer clic (Active) */
+.btn-detalles:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}

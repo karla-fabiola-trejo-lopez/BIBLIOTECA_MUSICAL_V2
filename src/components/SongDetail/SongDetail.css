@@ -1,0 +1,107 @@
+/* Contenedor principal idéntico a tus tarjetas actuales */
+.detail-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Estado vacío */
+.empty-state {
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-style: italic;
+    min-height: 200px;
+}
+
+/* Sección superior: Imagen y Título */
+.detail-header {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Imagen de portada */
+.detail-image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.detail-image-placeholder {
+    width: 150px;
+    height: 150px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+}
+
+/* Textos del encabezado */
+.detail-title-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-title-section h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #222;
+}
+
+.text-muted {
+    margin: 0;
+    font-size: 1rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Badges para Género y Calificación */
+.detail-badges {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge.genre {
+    background-color: #f0f4f8;
+    color: #334155;
+}
+
+.badge.score {
+    background-color: #fffbeb;
+    color: #d97706;
+}
+
+/* Cuerpo de la descripción */
+.detail-body h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.description-text {
+    margin: 0;
+    color: #555;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    white-space: pre-line;
+    /* Esto respeta los saltos de línea (\n) que vienen de la API */
+}
