@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from "react";
-import "./App.css";
-// componentes
 import Header from "./components/Header/Header";
 import Librarys from "./components/Library/Library";
 import Song from "./components/Song/Song";
@@ -8,8 +6,10 @@ import { Route, Routes } from "react-router-dom";
 import { useFetch } from "./hooks/useFetch";
 import SearchBar from "./components/SearchBar/SearchBar";
 import SongDetail from "./components/SongDetail/SongDetail";
+import { GlobalStyle } from "./GlobalStyle";
+import { AppWrapper, AppContent } from "./App.styles";
+
 const App = () => {
-  //  "https://theaudiodb.com/api/v1/json/1/searchalbum_invalido.php?s=oasis";
   const url =
     "https://www.theaudiodb.com/api/v1/json/2/searchalbum.php?s=Oasis";
 
@@ -19,8 +19,6 @@ const App = () => {
   console.log(data);
 
   const actualizaFavoritas = (nuevasFavoritas) => {
-    // console.log("en el retorno");
-    // console.log(nuevasFavoritas);
     setFavoritas(nuevasFavoritas);
   };
 
@@ -31,10 +29,10 @@ const App = () => {
   }, [favoritas]);
 
   const Principal = (
-    <main className="music-app__content">
+    <AppContent>
       <Librarys favoritas={favoritas} />
 
-      {!loading && <Song canciones={data} error={error} />}
+      {!loading && <Song canciones={data} error={error} favoritas={favoritas} />}
       {loading && <h2>Cargando...</h2>}
 
       <SearchBar
@@ -42,11 +40,12 @@ const App = () => {
         onActualizaFavoritas={actualizaFavoritas}
         favoritas={favoritas}
       />
-    </main>
+    </AppContent>
   );
 
   return (
-    <div className="music-app">
+    <AppWrapper $isLoading={loading}>
+      <GlobalStyle />
       <Header />
       <Routes>
         <Route path="/" element={Principal} />
@@ -57,7 +56,7 @@ const App = () => {
           />
         )}
       </Routes>
-    </div>
+    </AppWrapper>
   );
 };
 

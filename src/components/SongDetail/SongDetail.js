@@ -1,61 +1,80 @@
 import { useParams } from "react-router-dom";
 import React, { useEffect, useState } from "react";
-import "./SongDetail.css"; // Asegúrate de enlazar tu hoja de estilos
+import {
+  DetailCard,
+  DetailHeader,
+  DetailImage,
+  ImagePlaceholder,
+  TitleSection,
+  AlbumTitle,
+  ArtistText,
+  Badges,
+  GenreBadge,
+  ScoreBadge,
+  DetailBody,
+  DescriptionText,
+} from "./SongDetail.styles";
 
 const SongDetail = ({ canciones = [], error }) => {
   const { idAlbum } = useParams();
   const [cancion, setCancion] = useState({});
-  // Si no hay álbum seleccionado o está cargando, podemos mostrar un estado vacío
   console.log("id", idAlbum);
-  const obtenerAlbumPorId = () => {
-    // console.log(canciones);
 
+  const obtenerAlbumPorId = () => {
     const albumEncontrado = canciones.find(
       (cancion) => cancion.idAlbum === String(idAlbum),
     );
     setCancion(albumEncontrado);
   };
+
   useEffect(() => {
     obtenerAlbumPorId();
   }, []);
+
+  const getScoreLevel = (score) => {
+    if (!score) return "medium";
+    if (score >= 8) return "high";
+    if (score < 5) return "low";
+    return "medium";
+  };
+
   return (
-    <div className="detail-card">
-      <div className="detail-header">
+    <DetailCard>
+      <DetailHeader>
         {cancion.strAlbumThumb ? (
-          <img
+          <DetailImage
             src={cancion.strAlbumThumb}
             alt={`Portada de ${cancion.strAlbum}`}
-            className="detail-image"
           />
         ) : (
-          <div className="detail-image-placeholder">Sin imagen</div>
+          <ImagePlaceholder>Sin imagen</ImagePlaceholder>
         )}
 
-        <div className="detail-title-section">
-          <h2>{cancion.strAlbum}</h2>
-          <h3 className="text-muted">
+        <TitleSection>
+          <AlbumTitle>{cancion.strAlbum}</AlbumTitle>
+          <ArtistText>
             {cancion.strArtist} &bull; {cancion.intYearReleased}
-          </h3>
+          </ArtistText>
 
-          <div className="detail-badges">
-            {cancion.strGenre && (
-              <span className="badge genre">{cancion.strGenre}</span>
-            )}
+          <Badges>
+            {cancion.strGenre && <GenreBadge>{cancion.strGenre}</GenreBadge>}
             {cancion.intScore && (
-              <span className="badge score">★ {cancion.intScore}</span>
+              <ScoreBadge $level={getScoreLevel(cancion.intScore)}>
+                ★ {cancion.intScore}
+              </ScoreBadge>
             )}
-          </div>
-        </div>
-      </div>
+          </Badges>
+        </TitleSection>
+      </DetailHeader>
 
-      <div className="detail-body">
+      <DetailBody>
         <h4>Descripción</h4>
-        <p className="description-text">
+        <DescriptionText>
           {cancion.strDescription ||
             "No hay descripción disponible para este álbum."}
-        </p>
-      </div>
-    </div>
+        </DescriptionText>
+      </DetailBody>
+    </DetailCard>
   );
 };
 

@@ -1,30 +1,38 @@
 import React from "react";
-import "./Librery.css";
+import {
+  LibrarySection,
+  LibraryTitle,
+  EmptyText,
+  LibraryList,
+  LibraryItem,
+  LibraryMeta,
+  LibraryName,
+  LibraryArtist,
+} from "./Library.styles";
 
 export const Librarys = ({ favoritas = [] }) => {
+  const isEmpty = favoritas.length === 0;
+
   return (
-    <section className="music-library">
-      <h2 className="music-library__title">Favoritos</h2>
+    <LibrarySection $isEmpty={isEmpty}>
+      <LibraryTitle>Favoritos</LibraryTitle>
 
       {favoritas.length === 0 ? (
-        <p className="music-library__empty">
-          No hay canciones favoritas todavía.
-        </p>
+        <EmptyText>No hay canciones favoritas todavía.</EmptyText>
       ) : (
-        <ul className="music-library__list">
+        <LibraryList>
           {favoritas.map((cancion, index) => (
-            <li key={index} className="music-library__item">
-              <div className="music-library__meta">
-                <span className="music-library__name">{cancion.strAlbum}</span>
-                <span className="music-library__artist">
-                  {cancion.strArtist}
-                </span>
-              </div>
-            </li>
+            <LibraryItem key={index}>
+              <LibraryMeta>
+                <LibraryName>{cancion.strAlbum}</LibraryName>
+                <LibraryArtist>{cancion.strArtist}</LibraryArtist>
+              </LibraryMeta>
+            </LibraryItem>
           ))}
-        </ul>
+        </LibraryList>
       )}
-    </section>
+    </LibrarySection>
   );
 };
+
 export default Librarys;

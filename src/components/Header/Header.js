@@ -1,10 +1,11 @@
 import React from "react";
-import "./Header.css";
+import { StyledHeader, Title } from "./Header.styles";
+
 const Header = () => {
   return (
-    <header className="music-header">
-      <h1 className="music-header__title">Biblioteca Musical</h1>
-    </header>
+    <StyledHeader>
+      <Title>Biblioteca Musical</Title>
+    </StyledHeader>
   );
 };
 

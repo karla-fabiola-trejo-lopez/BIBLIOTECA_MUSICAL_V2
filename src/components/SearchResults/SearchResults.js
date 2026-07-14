@@ -1,5 +1,3 @@
-import "./SearchResults.css";
-
 import { useState, useEffect } from "react";
 
 const SearchResults = ({

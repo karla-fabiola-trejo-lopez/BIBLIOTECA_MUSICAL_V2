@@ -1,39 +1,51 @@
 import React from "react";
-import "./Song.css";
-import { Link } from "react-router-dom";
-const Song = ({ canciones = [], error }) => {
-  // console.log(error);
+import {
+  SongsSection,
+  SongsTitle,
+  SongsList,
+  SongsItem,
+  SongMeta,
+  SongName,
+  SongArtist,
+  SongActions,
+  SongDuration,
+  DetailsLink,
+  FavoriteBadge,
+} from "./Song.styles";
+
+const Song = ({ canciones = [], error, favoritas = [] }) => {
+  const esFavorita = (idAlbum) =>
+    favoritas.some((fav) => fav.idAlbum === idAlbum);
 
   return (
-    <section className="music-songs">
-      <h2 className="music-songs__title">Canciones</h2>
-      <ul className="music-songs__list">
+    <SongsSection>
+      <SongsTitle>Canciones</SongsTitle>
+      <SongsList>
         {!error &&
           canciones.map((cancion, index) => (
-            <li key={index} className="music-songs__item">
-              <div className="music-songs__meta">
-                <span className="music-songs__name">{cancion.strAlbum}</span>
-                <span className="music-songs__artist">
+            <SongsItem key={index} $isFavorite={esFavorita(cancion.idAlbum)}>
+              <SongMeta>
+                <SongName>{cancion.strAlbum}</SongName>
+                <SongArtist>
                   {cancion.strArtist} • {cancion.strLabel}
-                </span>
-              </div>
-              <div className="music-songs__actions">
-                <span className="music-songs__duration">
-                  {cancion.intScore}
-                </span>
-              </div>
+                </SongArtist>
+              </SongMeta>
+              <SongActions>
+                {esFavorita(cancion.idAlbum) && <FavoriteBadge>♥</FavoriteBadge>}
+                <SongDuration>{cancion.intScore}</SongDuration>
+              </SongActions>
               <div>
-                <Link to={`/song/${cancion.idAlbum}`} className="btn-detalles">
+                <DetailsLink to={`/song/${cancion.idAlbum}`}>
                   Ver detalles
-                </Link>
+                </DetailsLink>
               </div>
-            </li>
+            </SongsItem>
           ))}
         {error && (
           <h2>Hubo un problema al cargar los datos. Intenta nuevamente</h2>
         )}
-      </ul>
-    </section>
+      </SongsList>
+    </SongsSection>
   );
 };
 
