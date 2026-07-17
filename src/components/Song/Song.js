@@ -1,4 +1,5 @@
 import React from "react";
+import { useSelector } from "react-redux";
 import {
   SongsSection,
   SongsTitle,
@@ -13,9 +14,11 @@ import {
   FavoriteBadge,
 } from "./Song.styles";
 
-const Song = ({ canciones = [], error, favoritas = [] }) => {
+const Song = ({ canciones = [], error }) => {
+  const favoritas = useSelector((state) => state);
+
   const esFavorita = (idAlbum) =>
-    favoritas.some((fav) => fav.idAlbum === idAlbum);
+    favoritas.some((fav) => fav.id === idAlbum);
 
   return (
     <SongsSection>

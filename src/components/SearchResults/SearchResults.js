@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { addSong } from "../../redux/libraryActions";
 
 const SearchResults = ({
   canciones = [],
   onActualizaFavoritas,
   favoritas = [],
 }) => {
+  const dispatch = useDispatch();
   const [buscar, setBuscar] = useState("");
   const [estatusFiltro, setEstatusFiltro] = useState(false);
   const [filtroCanciones, setFiltroCanciones] = useState([]);
@@ -28,11 +31,13 @@ const SearchResults = ({
   };
 
   const agregarLista = (cancion) => {
-    const nuevaListaFavoritas = [...favoritas, cancion];
-    // setFavoritas(nuevaFavoritas);
-    if (onActualizaFavoritas) {
-      onActualizaFavoritas(nuevaListaFavoritas);
-    }
+    const songData = {
+      id: cancion.idAlbum,
+      title: cancion.strAlbum,
+      artist: cancion.strArtist,
+      album: cancion.strAlbum,
+    };
+    dispatch(addSong(songData));
   };
   useEffect(() => {
     if (buscar !== "") {

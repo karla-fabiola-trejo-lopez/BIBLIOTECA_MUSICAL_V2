@@ -1,4 +1,6 @@
 import React from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { removeSong } from "../../redux/libraryActions";
 import {
   LibrarySection,
   LibraryTitle,
@@ -8,25 +10,35 @@ import {
   LibraryMeta,
   LibraryName,
   LibraryArtist,
+  DeleteButton,
 } from "./Library.styles";
 
-export const Librarys = ({ favoritas = [] }) => {
-  const isEmpty = favoritas.length === 0;
+export const Librarys = () => {
+  const songs = useSelector((state) => state);
+  const dispatch = useDispatch();
+  const isEmpty = songs.length === 0;
+
+  const handleRemove = (songId) => {
+    dispatch(removeSong(songId));
+  };
 
   return (
     <LibrarySection $isEmpty={isEmpty}>
       <LibraryTitle>Favoritos</LibraryTitle>
 
-      {favoritas.length === 0 ? (
+      {songs.length === 0 ? (
         <EmptyText>No hay canciones favoritas todavía.</EmptyText>
       ) : (
         <LibraryList>
-          {favoritas.map((cancion, index) => (
-            <LibraryItem key={index}>
+          {songs.map((cancion) => (
+            <LibraryItem key={cancion.id}>
               <LibraryMeta>
-                <LibraryName>{cancion.strAlbum}</LibraryName>
-                <LibraryArtist>{cancion.strArtist}</LibraryArtist>
+                <LibraryName>{cancion.title}</LibraryName>
+                <LibraryArtist>{cancion.artist}</LibraryArtist>
               </LibraryMeta>
+              <DeleteButton onClick={() => handleRemove(cancion.id)}>
+                Eliminar
+              </DeleteButton>
             </LibraryItem>
           ))}
         </LibraryList>
