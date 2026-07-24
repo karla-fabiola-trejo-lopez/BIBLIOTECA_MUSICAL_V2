@@ -1,6 +1,6 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { removeSong } from "../../redux/libraryActions";
+import { removeSong } from "../../redux/slices/librarySlice";
 import {
   LibrarySection,
   LibraryTitle,
@@ -14,7 +14,7 @@ import {
 } from "./Library.styles";
 
 export const Librarys = () => {
-  const songs = useSelector((state) => state);
+  const songs = useSelector((state) => state.library.songs);
   const dispatch = useDispatch();
   const isEmpty = songs.length === 0;
 

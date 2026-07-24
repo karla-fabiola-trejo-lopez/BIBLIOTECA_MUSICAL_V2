@@ -14,8 +14,10 @@ import {
   FavoriteBadge,
 } from "./Song.styles";
 
-const Song = ({ canciones = [], error }) => {
-  const favoritas = useSelector((state) => state);
+const Song = () => {
+  const favoritas = useSelector((state) => state.library.songs);
+  const canciones = useSelector((state) => state.search.results);
+  const error = useSelector((state) => state.search.error);
 
   const esFavorita = (idAlbum) =>
     favoritas.some((fav) => fav.id === idAlbum);

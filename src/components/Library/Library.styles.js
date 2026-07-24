@@ -8,7 +8,9 @@ export const LibrarySection = styled.section`
   box-shadow: ${({ $isEmpty, theme }) =>
     $isEmpty ? "none" : theme.shadows.md};
   border: ${({ $isEmpty, theme }) =>
-    $isEmpty ? `2px dashed ${theme.colors.border}` : "none"};
+    $isEmpty
+      ? `2px dashed ${theme.colors.border}`
+      : `4px solid ${theme.colors.success}`};
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 `;
 

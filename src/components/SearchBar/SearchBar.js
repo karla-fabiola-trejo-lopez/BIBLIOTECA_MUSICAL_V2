@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { addSong } from "../../redux/libraryActions";
+import { addSong } from "../../redux/slices/librarySlice";
+import { fetchSongs } from "../../redux/slices/searchSlice";
 import {
   SearchSection,
   SearchContainer,
@@ -13,31 +14,19 @@ import {
   ResultArtist,
   ResultActions,
   AddButton,
+  LoadingContainer,
+  Spinner,
+  ErrorContainer,
+  RetryButton,
 } from "./SearchBar.styles";
 
-const SearchBar = ({ canciones = [] }) => {
+const SearchBar = () => {
   const dispatch = useDispatch();
-  const songs = useSelector((state) => state);
+  const songs = useSelector((state) => state.library.songs);
+  const results = useSelector((state) => state.search.results);
+  const loading = useSelector((state) => state.search.loading);
+  const error = useSelector((state) => state.search.error);
   const [buscar, setBuscar] = useState("");
-  const [estatusFiltro, setEstatusFiltro] = useState(false);
-  const [filtroCanciones, setFiltroCanciones] = useState([]);
-
-  const filtrarCanciones = () => {
-    const terminoBusqueda = (buscar || "").toUpperCase();
-
-    const nuevaLista = canciones.filter((cancion) => {
-      const label = (cancion.strAlbum || "").toUpperCase();
-      const artist = (cancion.strArtist || "").toUpperCase();
-
-      return (
-        label.includes(terminoBusqueda) || artist.includes(terminoBusqueda)
-      );
-    });
-    console.log(buscar);
-    console.log(nuevaLista);
-
-    setFiltroCanciones(nuevaLista);
-  };
 
   const yaExisteEnFavoritos = (idAlbum) =>
     songs.some((fav) => fav.id === idAlbum);
@@ -53,14 +42,17 @@ const SearchBar = ({ canciones = [] }) => {
     dispatch(addSong(songData));
   };
 
-  useEffect(() => {
-    if (buscar !== "") {
-      filtrarCanciones();
-      setEstatusFiltro(true);
-    } else {
-      setEstatusFiltro(false);
+  const handleSearch = () => {
+    if (buscar.trim() !== "") {
+      dispatch(fetchSongs(buscar));
     }
-  }, [buscar]);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
 
   return (
     <SearchSection>
@@ -70,13 +62,28 @@ const SearchBar = ({ canciones = [] }) => {
           placeholder="Buscar album..."
           value={buscar}
           onChange={(e) => setBuscar(e.target.value)}
+          onKeyDown={handleKeyDown}
         />
-        <SearchButton $hasResults={estatusFiltro}>Buscar</SearchButton>
+        <SearchButton onClick={handleSearch}>Buscar</SearchButton>
       </SearchContainer>
 
-      <ResultsContainer>
-        {estatusFiltro === true &&
-          filtroCanciones.map((cancion, index) => (
+      {loading && (
+        <LoadingContainer>
+          <Spinner />
+          Buscando canciones...
+        </LoadingContainer>
+      )}
+
+      {error && (
+        <ErrorContainer>
+          <span>Hubo un error al buscar. Intenta de nuevo.</span>
+          <RetryButton onClick={handleSearch}>Reintentar</RetryButton>
+        </ErrorContainer>
+      )}
+
+      {!loading && !error && results.length > 0 && (
+        <ResultsContainer>
+          {results.map((cancion, index) => (
             <ResultItem key={index}>
               <ResultMeta>
                 <ResultName>{cancion.strAlbum}</ResultName>
@@ -97,7 +104,8 @@ const SearchBar = ({ canciones = [] }) => {
               </ResultActions>
             </ResultItem>
           ))}
-      </ResultsContainer>
+        </ResultsContainer>
+      )}
     </SearchSection>
   );
 };

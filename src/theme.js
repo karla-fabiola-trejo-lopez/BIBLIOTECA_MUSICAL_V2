@@ -30,6 +30,22 @@ export const theme = {
     borderInput: "#d1d1d6",
 
     focus: "#ef4444",
+
+    error: "#ef4444",
+    errorDark: "#dc2626",
+    errorBg: "#fef2f2",
+    errorBorder: "#fca5a5",
+
+    warning: "#f59e0b",
+    warningBg: "#fffbeb",
+    warningBorder: "#fcd34d",
+
+    success: "#10b981",
+    successBg: "#ecfdf5",
+    successBorder: "#6ee7b7",
+
+    loading: "#6366f1",
+    loadingBg: "#eef2ff",
   },
 
   fonts: {

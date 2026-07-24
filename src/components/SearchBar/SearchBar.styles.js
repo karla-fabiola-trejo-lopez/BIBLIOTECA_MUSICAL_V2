@@ -1,10 +1,15 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+
+const spin = keyframes`
+  to { transform: rotate(360deg); }
+`;
 
 export const SearchSection = styled.section`
   background-color: ${({ theme }) => theme.colors.surface};
   padding: ${({ theme }) => theme.spacing.xxl};
   border-radius: ${({ theme }) => theme.borderRadius.md};
   box-shadow: ${({ theme }) => theme.shadows.md};
+  border-left: 4px solid ${({ theme }) => theme.colors.primary};
 `;
 
 export const SearchContainer = styled.div`
@@ -110,5 +115,53 @@ export const AddButton = styled.button`
 
   &:hover {
     transform: ${({ $isAlreadyAdded }) => ($isAlreadyAdded ? "none" : "scale(1.3)")};
+  }
+`;
+
+export const LoadingContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.md};
+  padding: ${({ theme }) => theme.spacing.xl};
+  background-color: ${({ theme }) => theme.colors.loadingBg};
+  border-radius: ${({ theme }) => theme.borderRadius.sm};
+  color: ${({ theme }) => theme.colors.loading};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  font-size: ${({ theme }) => theme.fontSizes.base};
+`;
+
+export const Spinner = styled.div`
+  width: 20px;
+  height: 20px;
+  border: 3px solid ${({ theme }) => theme.colors.loading}33;
+  border-top-color: ${({ theme }) => theme.colors.loading};
+  border-radius: 50%;
+  animation: ${spin} 0.7s linear infinite;
+`;
+
+export const ErrorContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: ${({ theme }) => `${theme.spacing.base} ${theme.spacing.xl}`};
+  background-color: ${({ theme }) => theme.colors.errorBg};
+  border: 1px solid ${({ theme }) => theme.colors.errorBorder};
+  border-radius: ${({ theme }) => theme.borderRadius.sm};
+  color: ${({ theme }) => theme.colors.error};
+  font-size: ${({ theme }) => theme.fontSizes.base};
+`;
+
+export const RetryButton = styled.button`
+  background-color: ${({ theme }) => theme.colors.error};
+  color: white;
+  border: none;
+  border-radius: ${({ theme }) => theme.borderRadius.sm};
+  padding: ${({ theme }) => `${theme.spacing.xxs} ${theme.spacing.base}`};
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: ${({ theme }) => theme.colors.errorDark};
   }
 `;

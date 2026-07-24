@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import {
   DetailCard,
   DetailHeader,
@@ -15,8 +16,9 @@ import {
   DescriptionText,
 } from "./SongDetail.styles";
 
-const SongDetail = ({ canciones = [], error }) => {
+const SongDetail = () => {
   const { idAlbum } = useParams();
+  const canciones = useSelector((state) => state.search.results);
   const [cancion, setCancion] = useState({});
   console.log("id", idAlbum);
 

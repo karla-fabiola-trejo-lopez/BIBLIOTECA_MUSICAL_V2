@@ -1,30 +1,31 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import Header from "./components/Header/Header";
 import Librarys from "./components/Library/Library";
 import Song from "./components/Song/Song";
 import { Route, Routes } from "react-router-dom";
-import { useFetch } from "./hooks/useFetch";
+import { fetchSongs } from "./redux/slices/searchSlice";
 import SearchBar from "./components/SearchBar/SearchBar";
 import SongDetail from "./components/SongDetail/SongDetail";
 import { GlobalStyle } from "./GlobalStyle";
 import { AppWrapper, AppContent } from "./App.styles";
 
 const App = () => {
-  const url =
-    "https://www.theaudiodb.com/api/v1/json/2/searchalbum.php?s=Oasis";
+  const dispatch = useDispatch();
+  const loading = useSelector((state) => state.search.loading);
 
-  const { data, loading, error } = useFetch(url);
-
-  console.log(data);
+  useEffect(() => {
+    dispatch(fetchSongs("Oasis"));
+  }, [dispatch]);
 
   const Principal = (
     <AppContent>
       <Librarys />
 
-      {!loading && <Song canciones={data} error={error} />}
+      {!loading && <Song />}
       {loading && <h2>Cargando...</h2>}
 
-      <SearchBar canciones={data} />
+      <SearchBar />
     </AppContent>
   );
 
@@ -34,12 +35,7 @@ const App = () => {
       <Header />
       <Routes>
         <Route path="/" element={Principal} />
-        {!loading && (
-          <Route
-            path="/song/:idAlbum"
-            element={<SongDetail canciones={data} />}
-          />
-        )}
+        {!loading && <Route path="/song/:idAlbum" element={<SongDetail />} />}
       </Routes>
     </AppWrapper>
   );

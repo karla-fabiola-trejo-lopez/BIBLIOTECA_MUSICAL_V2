@@ -1,36 +1,30 @@
-import { useState, useEffect } from "react";
-import { useDispatch } from "react-redux";
-import { addSong } from "../../redux/libraryActions";
+import { useSelector, useDispatch } from "react-redux";
+import { addSong } from "../../redux/slices/librarySlice";
+import {
+  ResultsSection,
+  ResultsTitle,
+  LoadingContainer,
+  Spinner,
+  SongList,
+  SongItem,
+  SongMeta,
+  SongTitle,
+  SongArtist,
+  SongAlbum,
+  AddButton,
+} from "./SearchResults.styles";
 
-const SearchResults = ({
-  canciones = [],
-  onActualizaFavoritas,
-  favoritas = [],
-}) => {
+const SearchResults = () => {
   const dispatch = useDispatch();
-  const [buscar, setBuscar] = useState("");
-  const [estatusFiltro, setEstatusFiltro] = useState(false);
-  const [filtroCanciones, setFiltroCanciones] = useState([]);
-  // const [favoritas, setFavoritas] = useState([]);
+  const results = useSelector((state) => state.search.results);
+  const songs = useSelector((state) => state.library.songs);
+  const loading = useSelector((state) => state.search.loading);
 
-  const filtrarCanciones = () => {
-    const terminoBusqueda = (buscar || "").toUpperCase();
-
-    const nuevaLista = canciones.filter((cancion) => {
-      const label = (cancion.strAlbum || "").toUpperCase();
-      const artist = (cancion.strArtist || "").toUpperCase();
-
-      return (
-        label.includes(terminoBusqueda) || artist.includes(terminoBusqueda)
-      );
-    });
-    console.log(buscar);
-    console.log(nuevaLista);
-
-    setFiltroCanciones(nuevaLista);
-  };
+  const yaExisteEnFavoritos = (idAlbum) =>
+    songs.some((fav) => fav.id === idAlbum);
 
   const agregarLista = (cancion) => {
+    if (yaExisteEnFavoritos(cancion.idAlbum)) return;
     const songData = {
       id: cancion.idAlbum,
       title: cancion.strAlbum,
@@ -39,53 +33,49 @@ const SearchResults = ({
     };
     dispatch(addSong(songData));
   };
-  useEffect(() => {
-    if (buscar !== "") {
-      filtrarCanciones();
-      setEstatusFiltro(true);
-    } else {
-      setEstatusFiltro(false);
-    }
-  }, [buscar]);
-  return (
-    <section className="music-search">
-      <div className="music-search__container">
-        <input
-          type="text"
-          className="music-search__input"
-          placeholder="Buscar favoritos..."
-          value={buscar}
-          onChange={(e) => setBuscar(e.target.value)}
-        />
-        <button className="music-search__button">Buscar</button>
-      </div>
 
-      <div className="music-search__results">
-        {estatusFiltro === true &&
-          filtroCanciones.map((cancion, index) => (
-            <div className="music-search__result-item" key={index}>
-              <div className="music-search__result-meta">
-                <span className="music-search__result-name">
-                  {cancion.strAlbum}
-                </span>
-                <span className="music-search__result-artist">
-                  {cancion.strArtist}
-                </span>
-              </div>
-              <div className="music-search__result-actions">
-                <button
-                  className="music-search__add-button"
-                  title="Agregar a mi lista"
-                  /* ✨ Cambiado onChange por onClick */
-                  onClick={() => agregarLista(cancion)}
-                >
-                  +
-                </button>
-              </div>
-            </div>
-          ))}
-      </div>
-    </section>
+  if (loading) {
+    return (
+      <ResultsSection>
+        <LoadingContainer>
+          <Spinner />
+          Cargando resultados...
+        </LoadingContainer>
+      </ResultsSection>
+    );
+  }
+
+  if (results.length === 0) return null;
+
+  return (
+    <ResultsSection>
+      <ResultsTitle>Resultados de la búsqueda</ResultsTitle>
+      <SongList>
+        {results.map((cancion, index) => (
+          <SongItem key={index}>
+            <SongMeta>
+              <SongTitle>{cancion.strAlbum}</SongTitle>
+              <SongArtist>{cancion.strArtist}</SongArtist>
+              <SongAlbum>{cancion.strAlbum}</SongAlbum>
+            </SongMeta>
+            <AddButton
+              $isAlreadyAdded={yaExisteEnFavoritos(cancion.idAlbum)}
+              title={
+                yaExisteEnFavoritos(cancion.idAlbum)
+                  ? "Ya está en tu biblioteca"
+                  : "Agregar a mi biblioteca"
+              }
+              onClick={() => agregarLista(cancion)}
+              disabled={yaExisteEnFavoritos(cancion.idAlbum)}
+            >
+              {yaExisteEnFavoritos(cancion.idAlbum)
+                ? "✓ Agregado"
+                : "Agregar a mi biblioteca"}
+            </AddButton>
+          </SongItem>
+        ))}
+      </SongList>
+    </ResultsSection>
   );
 };
 
